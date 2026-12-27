@@ -4,7 +4,7 @@ Prepared 2026-11-10. Review only; do not merge, deploy, or change production unt
 
 ## Baseline and scope
 
-Production is OVH `vps-bfd15009`, container `libretv-trial-web-1`, package 2.21.0. Immutable image `ghcr.io/librespark/libretv@sha256:009fbfba569032ea38efc07b5f7ec51724e0e14a4b7a27a2848774e2323992ca`, OCI revision `b08c8242d2a3cdb4309b40c58001c69c04593ce1`. Empty docker diff and no mounts; nextjs user; only 127.0.0.1:18080. Full sanitized current Compose/Nginx baseline and hashes are in evidence/production-baseline.json. Environment secrets/source values intentionally redacted.
+Production is OVH `example-host`, container `libretv-trial-web-1`, package 2.21.0. Immutable image `ghcr.io/librespark/libretv@sha256:009fbfba569032ea38efc07b5f7ec51724e0e14a4b7a27a2848774e2323992ca`, OCI revision `b08c8242d2a3cdb4309b40c58001c69c04593ce1`. Empty docker diff and no mounts; nextjs user; only 127.0.0.1:18080. Full sanitized current Compose/Nginx baseline and hashes are in evidence/production-baseline.json. Environment secrets/source values intentionally redacted.
 
 This fork's main at `7542ea18dda446f27f93c28b72fe62f205bae263` is 1.1.0. **Do not build its root Dockerfile.** This PR adds a deployment package, not a replacement of production with the old fork. The candidate is exactly upstream production revision plus security.patch. The patch and final complete changed files under source/ allow line-by-line review. SHA256SUMS covers all supplied artifacts. package-lock.json is supplied in full; no unrelated lock updates.
 
@@ -41,10 +41,12 @@ Remaining limits: Docker image build/runtime on the target host and actual devic
 
 已读取远端PR中的build-final.txt完整成功结尾，并按文件实际字节计算哈希；本轮该文件现更新为目标主机最终完整Docker构建日志。SHA256SUMS由本机实际文件重算，不采用审查方给出的常量、不删任何校验。prepare.sh已在独立干净Git提交中从头通过哈希校验、上游克隆、固定revision及补丁应用，证据prepare.txt；交付后另从最终PR干净检出复验，结果保存在本地交接材料。
 
-目标主机/独立目录：vps-bfd15009，/opt/libretv-security-20261110-r2。独立容器libretv-security-review2，127.0.0.1:18081；独立Python TLS验证入口127.0.0.1:18443，经SSH隧道访问；未改生产Nginx。候选使用独立夹具密码和原片源配置，无挂载，LIVE_ALLOW_PRIVATE仍未设置，COOKIE_SECURE=true；生产密码/配置均未改。候选镜像ID sha256:aa511830842a774c5143344ed719b6abff2aa950befbbce3ce501991ba071be5，实际RepoDigests见target-candidate.json，未向注册表推送。build-input.json固定源补丁/构建输入与镜像的关系。
+目标主机/独立目录：example-host，/opt/libretv-security-20261110-r2。独立容器libretv-security-review2，127.0.0.1:18081；独立Python TLS验证入口127.0.0.1:18443，经SSH隧道访问；未改生产Nginx。候选使用独立夹具密码和原片源配置，无挂载，LIVE_ALLOW_PRIVATE仍未设置，COOKIE_SECURE=true；生产密码/配置均未改。候选镜像ID sha256:aa511830842a774c5143344ed719b6abff2aa950befbbce3ce501991ba071be5，实际RepoDigests见target-candidate.json，未向注册表推送。build-input.json固定源补丁/构建输入与镜像的关系。
 
 正常请求验收：独立HTTPS入口以候选证书作为信任根并校验主机名；正常公网HTTPS片源/媒体由候选的默认TLS证书校验处理，无公网漏洞探测。登录、HLS、Range206、提前关闭媒体body、关闭后Range读取通过。浏览器上下文接受独立自签候选证书（该步骤不是公信CA验证），实际影片1920×800，4.5秒内解码帧27→135、时间1.009→5.525；暂停/恢复与AbortController取消通过。证据media-results.json/browser-results.json。
 
 已在候选容器/端口上实际演练：原2.21.0镜像→HTTPS夹具登录成功→恢复修正候选镜像→HTTPS夹具登录成功。生产容器ID、镜像、启动时间、127.0.0.1:18080绑定完全不变，证据rollback-rehearsal.json。恢复目标仍是原生产digest，不恢复旧fork。没有生产切换或部署。该结果替代上文“目标主机尚未构建/媒体解码未验收”的历史限制；实际iPhone真机与正式生产发布仍未执行。
 
 干净最终检出发现Docker构建日志含CR进度字符，经文本上传后被规范化而造成build-final单项哈希失配。现明确将该文本日志规范为LF，再按实际最终字节重算全部清单，并从新的最终PR检出重跑prepare；未跳过哈希检查。
+
+> 公开归档已脱敏。生产主机名和站点地址为示例，配置文件仅保留文件名与原始摘要。
