@@ -1,5 +1,13 @@
 # LibreTV - 免费在线视频搜索与观看平台
 
+## 定制版与部署范围
+
+根目录保留早期网页版本和豆瓣标签样式等改动。针对 2.21.0 的 DNS 重绑定防护单独存放在 [维护目录](operations/security-20261110/README.md)，其中包含补丁、测试和当时的构建证据。
+
+**使用根目录 Dockerfile、Compose 或上游镜像，不能据此认定已经包含该补丁。** 维护现有实例时，先确认运行镜像摘要及源码版本，再核对补丁、重定向与解析测试结果。发布前保留原镜像及回滚配置。公开归档中的环境示例不能直接还原生产配置。
+
+下面保留早期项目说明。若更新构建来源，请同时标注适用版本与验证方法。
+
 <div align="center">
   <img src="https://images.icon-icons.com/38/PNG/512/retrotv_5520.png" alt="LibreTV Logo" width="120">
   <br>
@@ -24,11 +32,11 @@ LibreTV 是一个轻量级、免费的在线视频搜索与观看平台，提供
 
 ## 🚀 快速部署
 
-选择以下任一平台，点击一键部署按钮，即可快速创建自己的 LibreTV 实例：
+下方按钮创建上游 LibreSpark 项目实例，不含本仓库的定制改动。
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FLibreSpark%2FLibreTV) [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/LibreSpark/LibreTV)
 
-## 📋 详细部署指南
+## 📋 早期网页版本部署指南
 
 ### Cloudflare Pages
 
@@ -60,7 +68,7 @@ LibreTV 是一个轻量级、免费的在线视频搜索与观看平台，提供
 
 ### Docker
 
-使用 Docker 运行 LibreTV：
+以下 Docker 与 Compose 示例均拉取上游浮动标签，仅用于了解旧版配置。
 
 ```bash
 docker run -d \
