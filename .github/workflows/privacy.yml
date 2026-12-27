@@ -1,0 +1,20 @@
+name: Check public additions
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check added content without printing it
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 .github/privacy.py "$BEFORE" "$HEAD_SHA"
